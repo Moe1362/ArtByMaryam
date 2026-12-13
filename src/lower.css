@@ -176,3 +176,11 @@ h3 { font-family: var(--wide); font-stretch: 112%; font-weight: 700; letter-spac
   .about__grid { grid-template-columns: minmax(0, 1fr); }
   .about__portrait { max-width: 420px; margin-right: 18px; }
 }
+
+/* marble backdrop: the paintings tear and melt behind every section below the hero */
+.marble-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.marble-bg__canvas { width: 100%; height: 100%; display: block; }
+.marble-bg__shade { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 50%, rgb(11 10 9 / 0.66), rgb(11 10 9 / 0.86)); }
+.marquee, .collection, .about, .rooms, .commissions, .contact { background: transparent; }
+.marquee { background: rgb(11 10 9 / 0.55); backdrop-filter: blur(6px); }
+.foot { background: rgb(7 6 6 / 0.92); }

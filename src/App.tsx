@@ -8,11 +8,16 @@ import Halloran from './components/halloran/Halloran';
 import {useReveal} from './lib/reveal';
 import type {ComponentType} from 'react';
 import GridWarpJs from './components/GridWarp';
+import MarbleBackdropJs from './components/MarbleScroll/MarbleBackdrop';
 
 /* The canvas components are plain JSX; give them loose prop types here. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Loose = ComponentType<any>;
 const GridWarp = GridWarpJs as unknown as Loose;
+const MarbleBackdrop = MarbleBackdropJs as unknown as Loose;
+
+/* Paintings that tear and melt into one another behind the page. */
+const BACKDROP = ['persepolis-bull', 'golden-sphere', 'homa', 'eshgh-blossoms', 'giza', 'parthenon'].map((id) => full(id));
 
 
 const NAV = [
@@ -32,6 +37,7 @@ export default function App() {
   const [menu, setMenu] = useState(false);
   const [enquiry, setEnquiry] = useState('');
   const lenis = useRef<Lenis | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
   useReveal();
 
@@ -74,6 +80,7 @@ export default function App() {
 
   return (
     <>
+      <MarbleBackdrop images={BACKDROP} startRef={heroRef} />
       <header className={`top ${scrolled ? 'top--solid' : ''} ${menu ? 'top--open' : ''}`}>
         <div className="wrap top__row">
           <a href="#top" className="logo" onClick={(e) => { e.preventDefault(); go('top'); }}>
@@ -92,7 +99,7 @@ export default function App() {
 
       <main id="top">
         {/* HERO: the ring of works behind a lens */}
-        <section className="hero-ring" aria-label="ART By Maryam">
+        <section ref={heroRef} className="hero-ring" aria-label="ART By Maryam">
           <Halloran onNav={go} onEnquire={(t) => { setEnquiry(t); go('contact'); }} />
         </section>
 
