@@ -10,6 +10,7 @@ import './halloran.css';
 const EMAIL = SITE.email;
 const MENU: [string, number | null, string][] = [
   ['Collection', 14, 'collection'],
+  ['About', null, 'about'],
   ['Commissions', null, 'commissions'],
   ['Contact', null, 'contact'],
 ];

@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import Lenis from 'lenis';
 import {ARTWORKS, ROOMS, SERIES, full, type Artwork, type Series} from './data/artworks';
-import {SITE, STEPS} from './data/site';
+import {BIO, SITE, STEPS} from './data/site';
 import {Art, meta} from './components/Frame';
 import {Lightbox} from './components/Lightbox';
 import Halloran from './components/halloran/Halloran';
@@ -17,6 +17,7 @@ const GridWarp = GridWarpJs as unknown as Loose;
 
 const NAV = [
   ['collection', 'Collection'],
+  ['about', 'About'],
   ['on-the-wall', 'On the wall'],
   ['commissions', 'Commissions'],
   ['contact', 'Contact'],
@@ -139,12 +140,33 @@ export default function App() {
           </div>
         </section>
 
+        {/* ABOUT */}
+        <section id="about" className="band about">
+          <div className="wrap about__grid">
+            <figure className="about__portrait" data-reveal>
+              <div className="about__photo"><img src={`${import.meta.env.BASE_URL}art/maryam.jpg`} alt="Portrait of Maryam Abbasi, the artist" loading="lazy" /></div>
+              <figcaption><span>Maryam Abbasi</span><span>Painter &amp; calligraphy artist</span></figcaption>
+            </figure>
+            <div className="about__text" data-reveal>
+              <p className="tag">02 — About me</p>
+              <h2>Maryam Abbasi</h2>
+              <p className="about__lead">{BIO.lead}</p>
+              {BIO.body.map((p, i) => <p key={i}>{p}</p>)}
+              <dl className="about__facts">
+                {BIO.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+              <p className="about__sign" aria-hidden>Maryam Abbasi</p>
+              <p className="fine">Sample text, written from the paintings. Replace it with Maryam’s own words.</p>
+            </div>
+          </div>
+        </section>
+
         {/* ON THE WALL */}
         <section id="on-the-wall" className="band rooms">
           <div className="wrap">
             <div className="head" data-reveal>
               <div>
-                <p className="tag">02 — In the home</p>
+                <p className="tag">03 — In the home</p>
                 <h2>On the wall</h2>
                 <p className="sub">Large canvases are made to anchor a room. See how a piece could live in your space.</p>
               </div>
@@ -165,7 +187,7 @@ export default function App() {
           <div className="wrap">
             <div className="head" data-reveal>
               <div>
-                <p className="tag">03 — Commissions</p>
+                <p className="tag">04 — Commissions</p>
                 <h2>A piece made for one wall, and one story.</h2>
                 <p className="sub sub--night">Choose a word, a verse or a place that matters to you, and Maryam will build a work around it.</p>
               </div>
@@ -224,7 +246,7 @@ function Contact({enquiry, setEnquiry}: {enquiry: string; setEnquiry: (s: string
     <section id="contact" className="band contact">
       <div className="wrap contact__grid">
         <div data-reveal>
-          <p className="tag">04 — Contact</p>
+          <p className="tag">05 — Contact</p>
           <h2>Collect, commission or visit.</h2>
           <p className="sub">Ask about a piece, arrange a studio visit or begin a commission. Maryam replies personally.</p>
           <dl className="contact__list">

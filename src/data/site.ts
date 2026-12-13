@@ -13,11 +13,17 @@ export const SITE = {
 };
 
 export const BIO = {
-  lead: 'Maryam’s work brings together Persian calligraphy, the human figure and the heritage of ancient Persia, finished by hand in gold leaf and raised relief.',
+  lead: 'I paint words until they become bodies, and bodies until they read like verse.',
   body: [
-    'In her canvases, words become form: a line of poetry turns into a veil, a single word like eshgh (love) or hich (nothing) becomes the structure of the whole painting.',
-    'Her ink drawings travel from the bull capitals of Persepolis to the Parthenon, Paris and Rome, each drawn line by line and studded with points of gold that catch the light as you move.',
+    'My work brings together Persian calligraphy, the human figure and the heritage of ancient Persia. A line of poetry turns into a veil; a single word like eshgh (love) or hich (nothing) becomes the structure of a whole painting.',
+    'In my ink drawings I travel from the bull capitals of Persepolis to the Parthenon, Paris and Rome, drawing line by line and setting each piece with points of raised gold that catch the light as you move.',
+    'Every work is made by hand in my studio and signed. I also paint commissions for homes and collectors who want a piece written for their own walls.',
   ],
+  facts: [
+    ['Practice', 'Calligraphy, figure and ink'],
+    ['Materials', 'Gold leaf, copper, raised relief'],
+    ['Series', 'Calligraphy & Figure · Persepolis · Cities in Ink'],
+  ] as [string, string][],
 };
 
 export const STEPS = [
