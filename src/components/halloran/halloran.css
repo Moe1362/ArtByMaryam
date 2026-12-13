@@ -1,0 +1,1073 @@
+/* ART By Maryam hero (adapted from the Teo Halloran ring). Back to front: the canvas (the ring of work seen through the lens),
+   the preloader's brackets, the title block under the ring, the open project's words, the glass nav and its menu,
+   the reticle cursor. */
+
+.ha-root {
+  --bg: #0b0a09;
+  --fg: #efebe4;
+  --mute: rgba(239, 235, 228, 0.5);
+  --line: rgba(239, 235, 228, 0.16);
+  --glass: rgba(240, 237, 231, 0.86);
+  --glass-hi: rgba(255, 255, 255, 0.7);
+  --glass-ink: #141210;
+  --glass-mute: rgba(20, 18, 16, 0.5);
+  --glass-line: rgba(20, 18, 16, 0.1);
+  --accent: #c9a24a;
+  --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --m: clamp(14px, 2.2cqw, 32px);
+  --bx: 25cqw;
+  --by: 14cqh;
+  --bw: 50cqw;
+  --bh: 66cqh;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  touch-action: pan-y;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.3s;
+}
+.ha-root[data-theme='light'] {
+  --bg: #ebe7df;
+  --fg: #141210;
+  --mute: rgba(20, 18, 16, 0.52);
+  --line: rgba(20, 18, 16, 0.14);
+  --glass: rgba(24, 22, 19, 0.84);
+  --glass-hi: rgba(255, 255, 255, 0.14);
+  --glass-ink: #efebe4;
+  --glass-mute: rgba(239, 235, 228, 0.52);
+  --glass-line: rgba(239, 235, 228, 0.12);
+}
+.ha-root:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ha-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+.ha-root :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.ha-root :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ha-root[data-cursor]:not([data-ui]) {
+    cursor: none;
+  }
+}
+
+/* ── the ring ───────────────────────────────────────────────────────────────────────────────── */
+.ha-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition:
+    filter 0.7s var(--ease),
+    transform 0.9s var(--ease);
+}
+.ha-root[data-menu] .ha-canvas {
+  filter: blur(16px) brightness(0.72);
+  transform: scale(1.035);
+}
+.ha-root[data-theme='light'][data-menu] .ha-canvas {
+  filter: blur(16px) brightness(1.05) saturate(0.8);
+}
+.ha-fallback {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: var(--bw);
+  height: var(--bh);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1e1c1a;
+}
+.ha-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── the preloader: brackets round the pile, then out to the frame of the first picture ─────── */
+.ha-frame {
+  --s: 0.43;
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--bx) + var(--bw) * (1 - var(--s)) / 2);
+  top: calc(var(--by) + var(--bh) * (1 - var(--s)) / 2);
+  width: calc(var(--bw) * var(--s));
+  height: calc(var(--bh) * var(--s));
+  pointer-events: none;
+  transition:
+    left 1.25s var(--ease),
+    top 1.25s var(--ease),
+    width 1.25s var(--ease),
+    height 1.25s var(--ease),
+    opacity 0.5s ease 0.85s;
+}
+.ha-root:not([data-stage='load']) .ha-frame {
+  --s: 1.035;
+  opacity: 0;
+}
+.ha-frame i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--fg);
+}
+.ha-frame i:nth-child(1) {
+  left: -10px;
+  top: -10px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.ha-frame i:nth-child(2) {
+  right: -10px;
+  top: -10px;
+  border-width: 1.5px 1.5px 0 0;
+}
+.ha-frame i:nth-child(3) {
+  right: -10px;
+  bottom: -10px;
+  border-width: 0 1.5px 1.5px 0;
+}
+.ha-frame i:nth-child(4) {
+  left: -10px;
+  bottom: -10px;
+  border-width: 0 0 1.5px 1.5px;
+}
+.ha-frame-who,
+.ha-frame-count {
+  position: absolute;
+  top: calc(100% + 18px);
+  font: 500 10.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.ha-frame-who {
+  left: -10px;
+  color: var(--mute);
+}
+.ha-frame-count {
+  right: -10px;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.ha-root:not([data-stage='load']) .ha-frame-who,
+.ha-root:not([data-stage='load']) .ha-frame-count {
+  opacity: 0;
+}
+
+/* ── the glass nav ──────────────────────────────────────────────────────────────────────────── */
+.ha-nav {
+  position: absolute;
+  z-index: 6;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  width: min(484px, calc(100% - 24px));
+  height: 50px;
+  transform: translateX(-50%);
+  animation: ha-nav-in 1s var(--ease) 0.15s both;
+}
+@keyframes ha-nav-in {
+  from {
+    transform: translate(-50%, -18px);
+    opacity: 0;
+  }
+}
+.ha-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 5px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  color: var(--glass-ink);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px var(--glass-line),
+    0 10px 30px -14px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+/* a sheen that crosses the glass now and then */
+.ha-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
+  transform: translateX(-110%);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+.ha-root[data-stage='idle'] .ha-box::before {
+  animation: ha-sheen 9s 1.2s ease-in-out infinite;
+}
+.ha-tools::before {
+  animation-delay: 1.5s !important;
+}
+@keyframes ha-sheen {
+  0%,
+  86% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+.ha-logo {
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 0 15px 0 13px;
+  font: 700 13.5px/1 'Archivo', sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+.ha-logo svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+.ha-mark-ring {
+  transition: transform 0.9s var(--ease);
+}
+.ha-mark-ring path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.ha-mark-front {
+  stroke: var(--accent);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.ha-logo:hover .ha-mark-ring {
+  transform: rotate(-36deg) !important;
+}
+.ha-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+.ha-label-roll {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  animation: ha-label-in 0.6s var(--ease) both;
+}
+@keyframes ha-label-in {
+  from {
+    transform: translateY(calc(var(--dir) * 120%));
+    opacity: 0;
+  }
+}
+.ha-label b {
+  font: 700 10.5px/1 'Archivo', sans-serif;
+  font-stretch: 118%;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ha-label-roll > span {
+  font: 500 10px/1 'JetBrains Mono', monospace;
+  color: var(--glass-mute);
+  font-variant-numeric: tabular-nums;
+}
+.ha-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--glass-line);
+}
+.ha-progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--p));
+  transition: transform 0.8s var(--ease);
+}
+.ha-tools {
+  flex: 0 0 92px;
+  justify-content: space-evenly;
+}
+.ha-tool {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+.ha-tool:hover {
+  background: var(--glass-line);
+}
+.ha-tool:focus-visible,
+.ha-logo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.ha-theme-ico {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+.ha-disc {
+  fill: currentColor;
+}
+.ha-bite {
+  transition: transform 0.6s var(--ease);
+  transform: translate(9px, -7px);
+}
+.ha-theme-ico[data-dark] .ha-bite {
+  transform: none;
+}
+.ha-rays line {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.ha-rays {
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s;
+}
+.ha-theme-ico[data-dark] .ha-rays {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+.ha-burger {
+  position: relative;
+}
+.ha-burger i {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 1.7px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease);
+}
+.ha-burger i:nth-child(1) {
+  transform: translateY(-3.5px);
+}
+.ha-burger i:nth-child(2) {
+  transform: translateY(3.5px);
+}
+.ha-root[data-menu] .ha-burger i:nth-child(1) {
+  transform: rotate(45deg) scaleX(0.86);
+}
+.ha-root[data-menu] .ha-burger i:nth-child(2) {
+  transform: rotate(-45deg) scaleX(0.86);
+}
+
+/* ── the menu: a pane of the same glass, poured down from the nav ───────────────────────────── */
+.ha-menu {
+  position: absolute;
+  z-index: 5;
+  top: 70px;
+  left: 50%;
+  width: min(484px, calc(100% - 24px));
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  color: var(--glass-ink);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px var(--glass-line),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  clip-path: inset(0 0 100% 0 round 5px);
+  visibility: hidden;
+  transition:
+    clip-path 0.75s cubic-bezier(0.7, 0, 0.18, 1),
+    visibility 0s 0.75s;
+  container-type: inline-size;
+}
+.ha-root[data-menu] .ha-menu {
+  clip-path: inset(0 0 0 0 round 5px);
+  visibility: visible;
+  transition:
+    clip-path 0.75s cubic-bezier(0.7, 0, 0.18, 1),
+    visibility 0s;
+}
+.ha-m-top,
+.ha-m-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 500 10px/1.2 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ha-m-top {
+  padding: 22px 14px;
+  border-bottom: 1px solid var(--glass-line);
+}
+.ha-m-slots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ha-m-slots i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+/* three slots: one free (lit), two taken */
+.ha-m-slots i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0 33%, transparent 0 36%, currentColor 0 64%, transparent 0 69%, currentColor 0 97%, transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.6px);
+  mask: radial-gradient(circle, transparent 4px, #000 4.6px);
+  animation: ha-spin 6s linear infinite;
+}
+@keyframes ha-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.ha-m-top a,
+.ha-m-social a {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+.ha-m-top a:hover,
+.ha-m-social a:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+.ha-m-links {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 22px;
+  border-bottom: 1px solid var(--glass-line);
+}
+.ha-m-links a {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  font: 800 clamp(26px, 6.6cqi, 32px) / 1.08 'Archivo', sans-serif;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--glass-mute);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    color 0.25s,
+    opacity 0.5s ease,
+    transform 0.7s var(--ease);
+}
+.ha-root[data-menu] .ha-m-links a {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s, calc(0.22s + var(--k) * 0.06s), calc(0.22s + var(--k) * 0.06s);
+}
+.ha-m-links a span {
+  transition: transform 0.45s var(--ease);
+}
+.ha-m-links sup {
+  margin: 0.1em 0 0 0.28em;
+  font: 500 9.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0;
+}
+.ha-m-links em {
+  position: absolute;
+  left: 0;
+  top: 0.08em;
+  font-style: normal;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease);
+}
+.ha-m-links a:hover,
+.ha-m-links a:focus-visible {
+  color: var(--glass-ink);
+  outline: none;
+}
+.ha-m-links a:hover span,
+.ha-m-links a:focus-visible span {
+  transform: translateX(1.05em);
+}
+.ha-m-links a:hover em,
+.ha-m-links a:focus-visible em {
+  opacity: 1;
+  transform: none;
+}
+.ha-m-foot {
+  padding: 16px 14px 14px;
+}
+.ha-m-social {
+  display: flex;
+  gap: 16px;
+}
+.ha-m-time {
+  color: var(--glass-mute);
+  font-variant-numeric: tabular-nums;
+}
+.ha-m-mail {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+.ha-m-addr {
+  display: block;
+  font: 700 clamp(21px, 7.8cqi, 40px) / 1 'Archivo', sans-serif;
+  font-stretch: 100%;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.ha-m-copied {
+  display: block;
+  margin-top: 8px;
+  font: 500 9.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glass-mute);
+  transition: color 0.2s;
+}
+.ha-m-mail[data-copied] .ha-m-copied {
+  color: var(--accent);
+}
+.ha-m-mail:hover .ha-m-addr {
+  color: var(--accent);
+}
+.ha-m-mail:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── under the ring: the ticks, the title, the line under it ────────────────────────────────── */
+.ha-foot {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(var(--by) + var(--bh));
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2cqh, 12px);
+  padding: 4px 16px 10px;
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s var(--ease),
+    filter 0.6s;
+}
+.ha-foot > * {
+  pointer-events: auto;
+}
+.ha-root:not([data-titled]) .ha-foot {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.ha-root[data-open] .ha-foot {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+.ha-root[data-open] .ha-foot > * {
+  pointer-events: none;
+}
+.ha-root[data-menu] .ha-foot {
+  filter: blur(8px);
+  opacity: 0.5;
+}
+.ha-ticks {
+  --pitch: 10px;
+  position: relative;
+  display: flex;
+  height: 28px;
+  align-items: flex-end;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.ha-tick {
+  position: relative;
+  width: var(--pitch);
+  height: 100%;
+  cursor: inherit !important;
+}
+.ha-tick::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 1px;
+  height: 9px;
+  background: var(--fg);
+  opacity: 0.4;
+  transform-origin: bottom;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s;
+}
+.ha-tick:hover::before {
+  opacity: 0.9;
+  transform: scaleY(1.45);
+}
+.ha-tick[data-on]::before {
+  opacity: 0;
+}
+.ha-tick:focus-visible {
+  outline: none;
+}
+.ha-tick:focus-visible::before {
+  opacity: 1;
+  background: var(--accent);
+}
+.ha-head {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: var(--pitch);
+  height: 22px;
+  pointer-events: none;
+  transform: translateX(calc(var(--i) * var(--pitch)));
+  transition: transform 0.75s var(--ease);
+}
+.ha-head::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(201, 162, 74, 0.6);
+}
+.ha-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  font: 500 9.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease);
+  pointer-events: none;
+}
+.ha-tip[data-show] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ha-title {
+  display: grid;
+  margin: 0;
+  font: 800 clamp(30px, min(3.3cqw, 6.2cqh), 52px) / 0.92 'Archivo', sans-serif;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  /* rolls past top and bottom, never sideways */
+  clip-path: inset(-0.04em -50cqw -0.06em -50cqw);
+  min-height: 0.92em;
+}
+.ha-word {
+  grid-area: 1 / 1;
+  justify-self: center;
+  white-space: nowrap;
+}
+.ha-ch {
+  display: inline-block;
+  white-space: pre;
+  animation: ha-roll-in 0.8s cubic-bezier(0.55, 0, 0.1, 1) both;
+  animation-delay: calc(var(--k) * 28ms);
+}
+.ha-word[data-out] .ha-ch {
+  animation-name: ha-roll-out;
+}
+@keyframes ha-roll-in {
+  from {
+    transform: translateY(calc(var(--dir) * 105%)) skewX(calc(var(--dir) * -14deg));
+  }
+}
+@keyframes ha-roll-out {
+  to {
+    transform: translateY(calc(var(--dir) * -105%)) skewX(calc(var(--dir) * 14deg));
+  }
+}
+.ha-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 2px 0 0;
+  font: 500 10.5px/1.3 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ha-sub-what {
+  color: var(--mute);
+  animation: ha-sub-in 0.6s 0.15s var(--ease) both;
+}
+@keyframes ha-sub-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.ha-view {
+  position: relative;
+  padding-bottom: 3px !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--fg), var(--fg)) 0 100% / 100% 1px no-repeat !important;
+  transition: background-size 0.45s var(--ease);
+}
+.ha-view:hover,
+.ha-view:focus-visible {
+  background-size:
+    100% 1px,
+    100% 1px !important;
+  outline: none;
+}
+
+/* ── open: the camera is in the picture; the words lie over its lower edge ──────────────────── */
+.ha-detail {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s 0.35s;
+}
+.ha-root[data-open] .ha-detail {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s ease 0.25s,
+    visibility 0s;
+}
+/* a dusk at the foot of the picture, not a box */
+.ha-detail::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 7, 6, 0.6) 0%, rgba(8, 7, 6, 0.28) 24%, rgba(8, 7, 6, 0) 52%);
+}
+.ha-d-body {
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  bottom: var(--m);
+  color: #f4f1ea;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 2px 26px rgba(0, 0, 0, 0.45);
+}
+.ha-d-no {
+  margin: 0 0 12px;
+  font: 500 10.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ha-d-title {
+  margin: 0 0 0 -0.04em;
+  /* as big as the frame allows, the longest name still on one line (about 0.84em a letter) */
+  font: 800 min(9.6cqw, 17cqh, 160px, calc((100cqw - 2 * var(--m)) / (var(--len, 10) * 0.84))) / 0.84 'Archivo', sans-serif;
+  font-stretch: 118%;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ha-d-title .ha-ch {
+  animation: ha-rise 1s var(--ease) both;
+  animation-delay: calc(0.32s + var(--k) * 34ms);
+}
+@keyframes ha-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) skewX(-10deg);
+    filter: blur(6px);
+  }
+}
+.ha-d-blurb {
+  max-width: 34ch;
+  margin: 18px 0 0;
+  font: 400 clamp(14px, 1.15cqw, 17px) / 1.45 'Inter', sans-serif;
+  animation: ha-sub-in 0.8s 0.5s var(--ease) both;
+}
+.ha-d-meta {
+  display: flex;
+  gap: clamp(18px, 3cqw, 48px);
+  margin: 22px 0 0;
+  animation: ha-sub-in 0.8s 0.6s var(--ease) both;
+}
+.ha-d-meta dt {
+  font: 500 9.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+.ha-d-meta dd {
+  margin: 7px 0 0;
+  font: 500 13px/1.3 'Inter', sans-serif;
+}
+.ha-d-close {
+  position: absolute;
+  right: var(--m);
+  bottom: var(--m);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f4f1ea !important;
+  font: 500 10.5px/1 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+.ha-d-close kbd {
+  padding: 4px 6px;
+  border: 1px solid rgba(244, 241, 234, 0.5);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 9px;
+}
+.ha-d-close:hover kbd,
+.ha-d-close:focus-visible kbd {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ha-d-close:focus-visible {
+  outline: none;
+}
+.ha-root:not([data-open]) .ha-d-close {
+  pointer-events: none;
+}
+
+/* a phone: the picture fills the width near the top, the words sit under it on the page */
+@container (max-aspect-ratio: 4/5) {
+  .ha-detail::before {
+    display: none;
+  }
+  .ha-d-body {
+    top: calc(34cqh + 35.5cqw + 22px);
+    bottom: auto;
+    color: var(--fg);
+    text-shadow: none;
+  }
+  .ha-d-title {
+    font-size: min(15cqw, 8.5cqh, calc((100cqw - 2 * var(--m)) / (var(--len, 10) * 0.84)));
+  }
+  .ha-d-blurb {
+    margin-top: 14px;
+  }
+  .ha-d-close {
+    top: calc(34cqh - 35.5cqw - 34px);
+    bottom: auto;
+    color: var(--fg) !important;
+    text-shadow: none;
+  }
+  .ha-d-close kbd {
+    display: none;
+  }
+  .ha-tip {
+    display: none;
+  }
+}
+
+/* ── the reticle: a ring that says what a click will do ─────────────────────────────────────── */
+.ha-cursor {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  color: #fff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ha-root[data-cursor]:not([data-ui]) .ha-cursor {
+    opacity: 1;
+  }
+}
+.ha-ring {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: scale(0.35);
+  transition: transform 0.5s cubic-bezier(0.3, 1.45, 0.45, 1);
+}
+.ha-ring span {
+  font: 500 9.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ha-root[data-cursor] .ha-ring span {
+  opacity: 1;
+}
+.ha-root[data-cursor='centre'] .ha-ring,
+.ha-root[data-cursor='close'] .ha-ring {
+  transform: scale(1);
+}
+.ha-root[data-cursor='prev'] .ha-ring,
+.ha-root[data-cursor='next'] .ha-ring {
+  transform: scale(0.86);
+}
+.ha-root[data-cursor='drag'] .ha-ring {
+  transform: scale(1.12, 0.62);
+}
+.ha-root[data-cursor='drag'] .ha-ring span {
+  transform: scale(0.9, 1.6);
+}
+/* the side it will turn to: a short tail off the ring */
+.ha-ring::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--ease);
+}
+.ha-root[data-cursor='prev'] .ha-ring::after {
+  right: 100%;
+  opacity: 1;
+  transform: translateX(-4px);
+}
+.ha-root[data-cursor='next'] .ha-ring::after {
+  left: 100%;
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ── short screens and phones ──────────────────────────────────────────────────────────────── */
+@container (max-width: 520px) {
+  .ha-nav,
+  .ha-menu {
+    width: calc(100% - 20px);
+  }
+  .ha-nav {
+    top: 10px;
+    height: 46px;
+  }
+  .ha-menu {
+    top: 60px;
+  }
+  .ha-logo {
+    padding: 0 11px;
+  }
+  .ha-tools {
+    flex-basis: 84px;
+  }
+  .ha-label-roll {
+    gap: 7px;
+  }
+  .ha-frame-who {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-ch,
+  .ha-word[data-out] .ha-ch,
+  .ha-label-roll,
+  .ha-nav,
+  .ha-sub-what,
+  .ha-d-blurb,
+  .ha-d-meta {
+    animation: none !important;
+  }
+  .ha-word[data-out] {
+    display: none;
+  }
+  .ha-box::before {
+    display: none;
+  }
+}
+
+/* the theme switch: the new page opens as a circle from the switch over the old one */
+::view-transition-old(ha-theme),
+::view-transition-new(ha-theme) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ART By Maryam additions */
+.ha-logo .ha-by { font-style: italic; color: var(--accent); font-weight: inherit; }
+.ha-d-enquire {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #17130a;
+  font-weight: 600;
+  pointer-events: auto;
+}
+.ha-d-enquire:hover { filter: brightness(1.08); }
