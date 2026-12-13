@@ -1,6 +1,7 @@
 import {useEffect, useId, useMemo, useRef, useState, type CSSProperties} from 'react';
 import {flushSync} from 'react-dom';
-import {full} from '../../data/artworks';
+import {ARTWORKS, full} from '../../data/artworks';
+const ARTWORKS_COUNT = ARTWORKS.length;
 import {SITE} from '../../data/site';
 import {prefersReducedMotion, watchVisible} from '../../lib/useNear';
 import {PROJECTS, SLOT} from './projects';
@@ -9,7 +10,7 @@ import './halloran.css';
 
 const EMAIL = SITE.email;
 const MENU: [string, number | null, string][] = [
-  ['Collection', 14, 'collection'],
+  ['Collection', ARTWORKS_COUNT, 'collection'],
   ['About', null, 'about'],
   ['Commissions', null, 'commissions'],
   ['Contact', null, 'contact'],

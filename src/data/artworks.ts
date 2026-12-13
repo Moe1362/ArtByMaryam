@@ -38,7 +38,7 @@ export const ARTWORKS: Artwork[] = [
     note: 'The ancient Nowruz motif of the lion and the bull, reimagined in ink washes, turquoise and beaded copper.'},
   {id: 'violet-dancer', title: 'Eshgh in Violet', persian: 'عشق', series: 'Calligraphy & Figure', medium: 'Mixed media and gold leaf on canvas', w: 1146, h: 1800,
     note: 'A dancer turns away beneath a sweep of gilded calligraphy, with a line of Persian love poetry in white.'},
-  {id: 'parthenon', title: 'Parthenon', year: 2026, series: 'Cities in Ink', medium: 'Ink, watercolour and gilded relief on paper', w: 1800, h: 1389,
+  {id: 'parthenon', title: 'Parthenon', year: 2026, series: 'Cities in Ink', medium: 'Ink, watercolour and gilded relief on paper', w: 1800, h: 1013,
     note: 'Columns drawn line by line in ink over a grey watercolour sky, studded with points of raised gold.'},
   {id: 'geometric-veil', title: 'Veiled in Verse', year: 2021, series: 'Calligraphy & Figure', medium: 'Mixed media on canvas', w: 1322, h: 1800,
     note: 'A face broken into planes of colour, half-hidden by calligraphy, beside a carved capital from Persepolis.'},
@@ -54,6 +54,18 @@ export const ARTWORKS: Artwork[] = [
     note: 'Smoke, lace and copper tones around a figure, with the word “hich” standing tall in gold.'},
   {id: 'two-faces', title: 'Two Halves', series: 'Calligraphy & Figure', medium: 'Acrylic and gold leaf on canvas', w: 1284, h: 1586,
     note: 'One face, two temperaments: warm saffron and a weeping blue, with gold letters rising from the dark.'},
+  {id: 'bull-capital', title: 'The Bull Capital', year: 2026, series: 'Persepolis', medium: 'Ink, wash and gilded relief on paper', w: 1304, h: 1800,
+    note: 'A Persepolis bull capital rises on its column against a cracked, stone-grey sky, its harness picked out in raised gold.'},
+  {id: 'homa', title: 'Homa', series: 'Persepolis', medium: 'Ink, charcoal and copper relief on paper', w: 1316, h: 1800,
+    note: 'The winged Homa of Persepolis, its body and the wall around it written in flowing Persian script inside a copper ring, with a small bird on its crest.'},
+  {id: 'cupbearers', title: 'The Cupbearers', series: 'Persepolis', medium: 'Ink, charcoal and copper relief on paper', w: 1800, h: 1354,
+    note: 'Two servants from the Persepolis reliefs carry lidded vessels, their hair and headdress turned into lines of calligraphy and studded with copper.'},
+  {id: 'homeland', title: 'Homeland', series: 'Persepolis', medium: 'Ink, blue watercolour and layered paper relief', w: 1309, h: 1550,
+    note: 'Iran as a layered relief map ringed with calligraphy, its seas in blue, surrounded by Ferdowsi, the Azadi and Milad towers, Persepolis, the tomb of Hafez and the Cyrus Cylinder.'},
+  {id: 'giza', title: 'Giza', year: 2026, series: 'Cities in Ink', medium: 'Ink and wash on paper', w: 1800, h: 1129,
+    note: 'The Great Pyramid and the Sphinx in close ink hatching, with a palm tree and two camel riders at the edge of the desert.'},
+  {id: 'hagia-sophia', title: 'Hagia Sophia', series: 'Cities in Ink', medium: 'Ink and gilded relief on paper', w: 1800, h: 1352,
+    note: 'Istanbul’s great domes and minarets drawn line by line beneath sweeping arcs, touched with gold at the finials.'},
 ];
 
 export const HERO_ID = 'golden-sphere';
